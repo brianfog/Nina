@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: vazir-bold;
+  src: url('./../public/fonts/Vazir-Bold.ttf');
+}
+
+
+@font-face {
+  font-family: vazir-mid;
+  src: url('./../public/fonts/Vazir-Mid.ttf');
+}
+
+@font-face {
+  font-family: vazir-reg;
+  src: url('./../public/fonts/Vazir-Reg.ttf');
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -14,7 +30,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #151e31;
     --foreground: #ededed;
   }
 }
