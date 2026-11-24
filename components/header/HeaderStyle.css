@@ -12,37 +12,37 @@
 .Upper-Header {
     height: 80;
     width: 100%;
-    border-radius:12;
+    border-radius: 12;
     display: flex;
     align-items: center;
     flex-direction: row;
-    justify-content: flex-start;
+    background: white;
+    justify-content: space-between;
+    box-shadow: 0 1px 5px #96a4c2;
+    margin-bottom: 10;
 }
 
 .Profile-Sec {
     display: flex;
     align-items: center;
-    justify-content: space-around;
-    height: 70%;
-    width:max-content;
+    justify-content: space-between;
+    height: 60%;
+    width: 15%;
+    min-width: 218px;
     position: relative;
-    margin-left: 20;
+    margin: 0 20 0 20;
 }
 
-.Profile-Sec button:last-child {
-    background: linear-gradient(90deg,#e86609,rgb(210, 9, 220));
+.PlanView {
+    background: blue;
     height: 100%;
     aspect-ratio: 2;
     justify-content: center;
     align-items: center;
     min-width: 20;
-    border-radius: 40;
+    border-radius: 15;
     font-family: vazir-bold;
     cursor: pointer;
-    margin-left: 20;
-    border: 2px solid white;
-    padding: 2px;
-    background-clip: content-box;
 }
 
 
@@ -51,26 +51,93 @@
     height: 100%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: linear-gradient(90deg,rgb(157, 0, 0),rgb(119, 65, 119));
+    background: white;
     cursor: pointer;
-    border: 2px solid white;
-    padding: 2px;
-    background-clip: content-box;
+    border: 2px solid #96a4c2;
 }
 
-.Site-Customization{
-    height: 70%;
-    width: max-content;
-    align-items: center;
-}
-
-.Site-Customization button{
-    margin-left: 20;
+.Site-Customization {
     align-items: center;
     justify-content: center;
     height: 100%;
     aspect-ratio: 1;
     border-radius: 50%;
-    border: 2px solid #45526d;
+    border: 2px solid #96a4c2;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: 60%;
+}
+
+.search-container input {
+    flex: 1;
+    max-width: 400px;
+    background: #cccccc;
+    height: 100%;
+    border-radius: 15;
+    border: 2px solid #989898;
+    text-align: right;
+    padding: 0 10 0 10;
+    font-family: vazir-reg;
+    color: black;
+}
+
+
+.search-container button {
+    height: 100%;
+    aspect-ratio: 1;
+    border: 2px solid #96a4c2;
+    border-radius: 50%;
+    margin-left: 10;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-container button:last-child {
+    border: none;
+    background: blue;
+}
+
+.Tab-bar-menu {
+    height: 60%;
+    width: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 30 0 20;
+}
+
+.menu-button {
+    height: 100%;
+    aspect-ratio: 2;
+    border: 2px solid #96a4c2;
+    border-radius: 15;
+    cursor: pointer;
+    color: #96a4c2;
+    font-family: vazir-mid;
+}
+
+.Banners {
+    width: 100%;
+    height: 250px;
+    display: flex;
+    margin: 10 0 10 0;
+}
+
+.Banner-Option{
+    height: 100%;
+    flex: 1;
+    display: flex;
+    background: gray;
+    border-radius: 12;
+    border: none;
+}
+
+.Banner-Option:nth-child(2) {
+    margin: 0 10 0 10;
 }
 

@@ -1,0 +1,122 @@
+.shop-item {
+    width: 100%;
+    aspect-ratio: 10/15;
+    background-color: white;
+    border-radius: 12;
+    box-shadow: 0 1px 10px #96a4c2;
+    padding: 10;
+}
+
+.item-pic-sec{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.item-picture{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: gray;
+    aspect-ratio: 1.5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.item-pic-indicator {
+    position: relative;
+    min-width: 40px;
+    width: max-content;
+    height: 10px;
+    margin-top: 10px;
+    display: flex;
+}
+
+.item-pic-indicator button{
+    height: 100%;
+    aspect-ratio: 1;
+    background: rgb(68, 68, 68);
+    margin: 0 3px 0 3px;
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+.shop-item-title{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-top: 20;
+    padding-right: 10;
+}
+
+.shop-item-title h1{
+    font-size: 1.15em;
+    color: black;
+    text-align: right;
+    font-family: vazir-bold;
+}
+
+.shop-item-title h2{
+    margin-top: 5;
+    font-size: 1.2em;
+    color: #919191;
+    text-align: right;
+    font-family: Arial;
+}
+
+.shop-item-price{
+    width: 100%;
+    margin-top: 10px;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    display: flex;
+    padding-right: 10px; 
+}
+
+.shop-item-price h1 {
+    font-size: 1em;
+    font-family: vazir-bold;
+    color: black;
+}
+
+.shop-item-price h2{
+    font-size: 0.8em;
+    font-family: vazir-mid;
+    color: gray;
+    margin: 0 4% 0 4%;
+    text-decoration: line-through;
+}
+
+.shop-item-price span {
+    background: red;
+    color: white;
+    padding: 2 7 2 7;
+    font-size: 0.8em;
+    border-radius: 20px;
+}
+
+.item-color-picker{
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    aspect-ratio: 7;
+}
+
+.item-color-picker button{
+    width: 40px;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    margin-left: 10px;
+    padding: 4px;
+    background: white;
+    border: 1px gray;
+    border-style:solid;
+    transition: 0.2s ease;
+}

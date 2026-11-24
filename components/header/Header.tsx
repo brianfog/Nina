@@ -2,25 +2,41 @@ import React from "react";
 import './HeaderStyle.css';
 import Image from "next/image";
 
+
+const menuOptions = [
+    {
+        name: 'پشتیبانی'
+    },
+    {
+        name: 'دسته‌بندی'
+    },
+    {
+        name: 'خانه'
+    }
+]
+
 const UpperHeader = () => {
-    return<>
+    return <>
         <div className="Upper-Header">
             <div className="Profile-Sec">
                 <button className="Profile-Sec-Pic">
-                    <Image src={""} alt={""}/>
+                    <Image src={""} alt={""} />
                     <span></span>
                 </button>
-                <button>
+                <button className="PlanView">
                     اشتراک
                 </button>
-            </div>
-            <div className="Site-Customization">
-                <button>
-                    
+                <button className="Site-Customization">
+
                 </button>
             </div>
-            <div style={{width:'70%'}}>
-
+            <div className="search-container">
+                <input type='text' />
+                <button type="submit"></button>
+                <button></button>
+            </div>
+            <div className="Tab-bar-menu">
+                {menuOptions.map((Obj, index) => (<button key={index} className={`menu-button ${index}`}>{Obj.name}</button>))}
             </div>
         </div>
     </>
@@ -28,11 +44,17 @@ const UpperHeader = () => {
 
 const Header = () => {
 
-    return<>
+    return <>
         <div className="HomeHeader">
+            <UpperHeader />
+            <div className="Banners">
+                {Array.from({ length: 3 }, (_, index) => (
+                    <div className="Banner-Option" key={index}>
 
-            <UpperHeader/>
-
+                        <Image src={null} alt={""}/>
+                    </div>
+                ))}
+            </div>
         </div>
     </>
 
