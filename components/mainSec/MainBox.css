@@ -7,7 +7,7 @@
     grid-template-rows: auto;
     grid-template-areas: 'mainSec sideSec';
     gap: 10;
-    margin-bottom: 10;
+    margin-bottom: 20;
     margin-top: 10;
 }
 

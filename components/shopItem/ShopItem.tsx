@@ -1,19 +1,33 @@
 'use client'
 
-import React, { useState } from "react"
+import React, { useRef, useState } from "react"
 import Image from "next/image";
 import './ShopItem.css';
+
+type ItemIndex = {
+    slide: number;
+    color: number | null;
+    size: number | null
+}
 
 
 const ShopItem = ({ Item }: { Item: object }) => {
 
-    const [Active, setActive] = useState(0);
+    const [Loading, setLoading] = useState(false);
 
-    const [ColorIndex,setColorIndex] = useState<number | null>(null);
+    const [Active, setActive] = useState<ItemIndex>({ slide: 0, color: null, size: null });
 
-
-
+    const SizeSample = ['X', 'XL', 'L']
     const ColorSample = ['gray', '#534d56', '#946da2']
+
+    const TimeOutRef = useRef<any>(null)
+
+    const Add_TO_Box = () => {
+        setLoading(true);
+        TimeOutRef.current = setTimeout(() => {console.log("hello")}, 3000);
+        clearTimeout(TimeOutRef.current);
+    }
+
 
     return (
         <div className="shop-item" >
@@ -22,7 +36,7 @@ const ShopItem = ({ Item }: { Item: object }) => {
                     <Image src={''} alt={''} />
                 </div>
                 <div className="item-pic-indicator">
-                    {Array.from({ length: 4 }, (_, index) => (<button style={{ aspectRatio: Active === index ? 3 : 1, background: Active === index ? 'black' : 'rgb(68,68,68)' }} onClick={() => setActive(index)} key={index} />))}
+                    {Array.from({ length: 4 }, (_, index) => (<button style={{ aspectRatio: Active.slide === index ? 3 : 1, background: Active.slide === index ? 'black' : 'rgb(68,68,68)' }} onClick={() => setActive({ ...Active, slide: index })} key={index} />))}
                 </div>
             </div>
             <div className="shop-item-title">
@@ -37,15 +51,19 @@ const ShopItem = ({ Item }: { Item: object }) => {
             <div className="item-color-picker">
                 {
                     ColorSample.map((Obj, index) => (
-                        <button key={index} onClick={() => {setColorIndex(index)}} style={{ background: Obj, backgroundClip: index == ColorIndex ? "padding-box" : 'none', padding: index == ColorIndex ? '20px' : '4px', borderStyle: index == ColorIndex ? "double" : "solid", borderWidth: index == ColorIndex ? '5px' : '1px' }} />
+                        <button key={index} onClick={() => { setActive({ ...Active, color: index }) }} style={{ background: Obj, backgroundClip: index == Active.color ? "padding-box" : 'none', padding: index == Active.color ? '20px' : '4px', borderStyle: index == Active.color ? "double" : "solid", borderWidth: index == Active.color ? '5px' : '1px' }} />
                     ))
                 }
             </div>
             <div className="item-size">
-
+                {
+                    SizeSample.map(
+                        (Obj, index) => (<button key={index} style={{ borderStyle: Active.size == index ? 'double' : 'solid', borderWidth: Active.size == index ? '4px' : '2px', padding: index == Active.size ? '2px 4px' : '0' }} onClick={() => setActive({ ...Active, size: index })}>{Obj}</button>)
+                    )
+                }
             </div>
             <div className="ADD-item-to-box">
-
+                <button onClick={() => Add_TO_Box()}>{Loading ? <span /> : 'افزودن به سبد خرید'}</button>
             </div>
         </div>
     )

@@ -1,6 +1,6 @@
 .shop-item {
     width: 100%;
-    aspect-ratio: 10/15;
+    aspect-ratio: 10/16;
     background-color: white;
     border-radius: 12;
     box-shadow: 0 1px 10px #96a4c2;
@@ -106,7 +106,7 @@
     align-items: center;
     justify-content: flex-end;
     padding-right: 10px;
-    aspect-ratio: 7;
+    aspect-ratio: 6.5;
 }
 
 .item-color-picker button{
@@ -119,4 +119,52 @@
     border: 1px gray;
     border-style:solid;
     transition: 0.2s ease;
+}
+
+.item-size{
+    width: 100%;
+    aspect-ratio: 7;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    padding-right: 10px;
+    margin-top: 5px;
+}
+
+.item-size button{
+    width: 12%;
+    aspect-ratio: 1.2;
+    color: black;
+    border-radius: 10px;
+    border: 2px solid #96a4c2;
+    margin-left: 10px;
+    transition: 0.2s ease;
+}
+
+.ADD-item-to-box{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 6;
+}
+
+.ADD-item-to-box button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: blue;
+    width: 100%;
+    aspect-ratio: 6;
+    border-radius: 11px;
+    font-family: vazir-bold;
+}
+
+.ADD-item-to-box span {
+    height: 60%;
+    aspect-ratio: 1/8;
+    animation:rotation 0.5s ease infinite;
+    background: white;
 }

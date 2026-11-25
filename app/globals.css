@@ -5,6 +5,13 @@
   src: url('./../public/fonts/Vazir-Bold.ttf');
 }
 
+@keyframes rotation {
+  from{
+    transform: rotate(180deg);
+  }to{
+    transform: rotate(360deg);
+  }
+}
 
 @font-face {
   font-family: vazir-mid;
