@@ -1,0 +1,6 @@
+.Pagination-style{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(40px,4%));
+    grid-template-rows: repeat(auto-fit,max-content);
+    gap: 10;
+}

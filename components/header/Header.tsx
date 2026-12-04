@@ -1,4 +1,5 @@
-import React from "react";
+'use client'
+import React, { useRef, useState } from "react";
 import './HeaderStyle.css';
 import Image from "next/image";
 
@@ -16,6 +17,17 @@ const menuOptions = [
 ]
 
 const UpperHeader = () => {
+
+    const [hamMenu , setHamMenu] = useState<boolean>(false);
+
+    const openMenu = () => {
+        if (!hamMenu) {
+            setHamMenu(true);
+        } else {
+            setHamMenu(false);
+        }
+    }
+
     return <>
         <div className="Upper-Header">
             <div className="Profile-Sec">
@@ -30,14 +42,21 @@ const UpperHeader = () => {
 
                 </button>
             </div>
-            <div className="search-container">
+            <div className="search-container mx-10">
                 <input type='text' />
                 <button type="submit"></button>
                 <button></button>
             </div>
-            <div className="Tab-bar-menu">
+            <button className="ham-menu flex-col items-center" onClick={openMenu}>
+                <span />
+                <span />
+                <span />
+            </button>
+            <div className="Tab-bar-menu" style={{left: hamMenu ? 0 : '-100%'}}>
                 {menuOptions.map((Obj, index) => (<button key={index} className={`menu-button ${index}`}>{Obj.name}</button>))}
             </div>
+            <button className="menu-container" style={{opacity : hamMenu ? 0.5 : 0 ,display: hamMenu ? 'flex' : 'none'}} onClick={openMenu}>
+            </button>
         </div>
     </>
 }
@@ -51,7 +70,7 @@ const Header = () => {
                 {Array.from({ length: 3 }, (_, index) => (
                     <div className="Banner-Option" key={index}>
 
-                        <Image src={null} alt={""}/>
+                        <Image src={null} alt={""} />
                     </div>
                 ))}
             </div>

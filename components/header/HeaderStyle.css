@@ -102,6 +102,8 @@
     background: blue;
 }
 
+
+
 .Tab-bar-menu {
     height: 60%;
     width: 330px;
@@ -139,5 +141,107 @@
 
 .Banner-Option:nth-child(2) {
     margin: 0 10 0 10;
+}
+
+.ham-menu{
+    height: 60%;
+    aspect-ratio: 1;
+    cursor: pointer;
+    display: none;
+    padding: 4px;
+    justify-content: space-around;
+}
+
+.ham-menu span {
+    width: 100%;
+    aspect-ratio: 6;
+    background: black;
+    border-radius: 10px;
+}
+
+@media screen and (max-width:1056px) {
+    .Tab-bar-menu{
+        position:fixed;
+        background: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        width: 300px;
+        height: unset;
+        height: 100%;
+        top: 0;
+        z-index: 999;
+        box-shadow: -1px 0 5px #cccccc;
+        padding-top: 50px;
+        margin-left: -10px;
+        transition: 0.3s ease;
+    }
+
+    .Tab-bar-menu button{
+        height: unset;
+        width: 70%;
+        aspect-ratio: 3;
+        margin-top: 50px;
+    }
+
+    .ham-menu{
+        display: flex;
+        margin-right: 30px;
+        margin-left: 20px;
+    }
+
+    .menu-container{
+        width: 100%;
+        position: fixed;
+        background: gray;
+        z-index: 998;
+        display: flex;
+        height: 100%;
+        top: 0;
+        cursor: auto;
+        transition: 0.3s ease;
+    }
+
+    .Banners{
+        height: 200px;
+    }
+}
+
+@media screen and (max-width:790px) {
+    .Upper-Header {
+        display: grid;
+        grid-template-columns: 1fr 105px;
+        grid-template-rows: repeat(2,50%);
+        height: 200px;
+        grid-template-areas: 'Panel mennu' 'search search';
+        min-width: 380px;
+    }
+
+    .search-container{
+        grid-area: search;
+        height: 50%;
+    }
+
+    .ham-menu{
+        grid-area: mennu;
+        height: 50%;
+        margin-right: 30px;
+    }
+
+    .Profile-Sec{
+        grid-area: Panel;
+        width: 50%;
+        justify-content: flex-start;
+        height: 50%;
+        margin-left: 30px;
+    }
+
+    .Profile-Sec button{
+        margin-left: 10px;
+    }
+
+    .Banners{
+        height: 150px;
+    }
 }
 

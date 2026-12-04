@@ -1,6 +1,7 @@
 import React from "react";
 import './MainBox.css';
 import ShopItem from "../shopItem/ShopItem";
+import Pagination from "../pagination/Pagination";
 
 type ShopProps = {
     List: object[];
@@ -30,12 +31,13 @@ const ShopMain = () => {
     )
 }
 
-const MainBox = () => {
+const MainBox = ({Page,ID}: {Page:number,ID:string}) => {
 
     return <>
         <div className="main-container">
             <ShopMain />
         </div>
+        <Pagination ID={ID} Page={Page}/>
     </>
 
 }

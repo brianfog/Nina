@@ -37,7 +37,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: linear-gradient(20deg,blue,blueviolet);
+    --background: #cccccc;
     --foreground: #ededed;
   }
 }
