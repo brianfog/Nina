@@ -1,18 +1,19 @@
-'use client'
+
 import MainBox from "@/components/mainSec/MainBox";
-import { useSearchParams } from "next/navigation";
+
 import React from "react";
 
-const HomePage = () => {
+const HomePage = async({searchParams} : {searchParams : Promise<{Page ?: number; Id ?: string}>}) => {
 
-  const SearchParam = useSearchParams();
-
+  const {Page , Id} = await searchParams;
 
   return (
     <>
-      <MainBox Page={Number(SearchParam.get('Page')) ?? 0} ID={SearchParam.get('Id') ?? 'Clothes'}/>
+      <MainBox Page={Number(Page) ?? 0} ID={Id ?? 'Clothes'}/>
     </>
   )
 }
 
 export default React.memo(HomePage);
+
+export const instant = false;
