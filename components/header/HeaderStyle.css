@@ -137,6 +137,8 @@
     background: gray;
     border-radius: 12;
     border: none;
+    position: relative;
+    overflow: hidden;
 }
 
 .Banner-Option:nth-child(2) {

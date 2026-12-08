@@ -1,8 +1,6 @@
 'use client'
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import './HeaderStyle.css';
-import Image from "next/image";
-
 
 const menuOptions = [
     {
@@ -15,6 +13,7 @@ const menuOptions = [
         name: 'خانه'
     }
 ]
+
 
 const UpperHeader = () => {
 
@@ -32,7 +31,6 @@ const UpperHeader = () => {
         <div className="Upper-Header">
             <div className="Profile-Sec">
                 <button className="Profile-Sec-Pic">
-                    <Image src={""} alt={""} />
                     <span></span>
                 </button>
                 <button className="PlanView">
@@ -70,7 +68,6 @@ const Header = () => {
                 {Array.from({ length: 3 }, (_, index) => (
                     <div className="Banner-Option" key={index}>
 
-                        <Image src={null} alt={""} />
                     </div>
                 ))}
             </div>

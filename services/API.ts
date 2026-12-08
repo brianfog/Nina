@@ -3,7 +3,7 @@ const API = process.env.API ??  "https://Something.com/api" ;
 
 //Token is sent with each request as a Cookie
 
-export const ApiRq = async (Route: string, Options: RequestInit = {}) => {
+export const UseApi = async (Route: string, Options: RequestInit = {}) => {
   try {
     const Config = {
       ...Options,
@@ -16,7 +16,7 @@ export const ApiRq = async (Route: string, Options: RequestInit = {}) => {
         Config.body = JSON.stringify(Options.body);      
     }
 
-    const RouteFormat = Route.startsWith('/') ? Route : '/'+Route;
+    const RouteFormat = Route.startsWith('/') ? Route : `/${Route}`;
 
     const Res = await fetch(API + RouteFormat, Config);
     const data = await Res.json();
@@ -24,7 +24,7 @@ export const ApiRq = async (Route: string, Options: RequestInit = {}) => {
     if (!Res.ok) {
       throw new Error(`Request failed: ${Res.status}`);
     }
-
+    
     return data.data ?? data;
   } catch (error) {
     throw new Error(`Request failed: ${error}`);

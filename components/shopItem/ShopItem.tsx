@@ -1,8 +1,9 @@
 'use client'
 
-import React, { useRef, useState } from "react"
-import Image from "next/image";
+import React, { useState } from "react"
+
 import './ShopItem.css';
+
 
 type ItemIndex = {
     slide: number;
@@ -13,20 +14,12 @@ type ItemIndex = {
 
 const ShopItem = ({ Item }: { Item: object }) => {
 
-    const [Loading, setLoading] = useState(false);
+    const [Loading] = useState(false);
 
     const [Active, setActive] = useState<ItemIndex>({ slide: 0, color: null, size: null });
 
     const SizeSample = ['X', 'XL', 'L']
     const ColorSample = ['gray', '#534d56', '#946da2']
-
-    const TimeOutRef = useRef<any>(null)
-
-    const Add_TO_Box = () => {
-        setLoading(true);
-        TimeOutRef.current = setTimeout(() => { console.log("hello") }, 3000);
-        clearTimeout(TimeOutRef.current);
-    }
 
 
     return (
@@ -35,7 +28,7 @@ const ShopItem = ({ Item }: { Item: object }) => {
 
                 <div className="item-pic-sec">
                     <div className="item-picture">
-                        <Image src={''} alt={''} />
+        
                     </div>
                     <div className="item-pic-indicator">
                         {Array.from({ length: 4 }, (_, index) => (<button style={{ aspectRatio: Active.slide === index ? 3 : 1, background: Active.slide === index ? 'black' : 'rgb(68,68,68)' }} onClick={() => setActive({ ...Active, slide: index })} key={index} />))}
@@ -66,7 +59,7 @@ const ShopItem = ({ Item }: { Item: object }) => {
                 </div>
             </div>
             <div className="ADD-item-to-box">
-                <button onClick={() => Add_TO_Box()}>{Loading ? (<span />) : ('افزودن به سبد خرید')}</button>
+                <button>{Loading ? (<span />) : ('افزودن به سبد خرید')}</button>
             </div>
         </div>
     )

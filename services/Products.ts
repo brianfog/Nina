@@ -1,4 +1,4 @@
-import { GetQuery, useMute } from "@/hooks/GETMutation";
+import { useStack} from "@/hooks/useStack";
 import { priceRange } from "@/Types/typeLib";
 
 export const searchFilter = async(form: FormData,Page: number,Range:priceRange) => {
@@ -16,9 +16,9 @@ export const searchFilter = async(form: FormData,Page: number,Range:priceRange) 
     
     form.set('Price',Price);
     
-    return () => useMute({Body:form,Route:'/Search',Key:['search',Title,PageKey]});
+    return () => useStack.Mutation({Body:form,Route:'/Search',Key:['search',Title,PageKey]});
 } 
 
 export const FilterObj = async(Id : string) => {
-    return () => GetQuery({Route:`/filterGet?ID=${Id}`,Key:['Filter',`${Id}`]});
+    return () => useStack.GetQuery({Route:`/filterGet?ID=${Id}`,Key:['Filter',`${Id}`]});
 }
